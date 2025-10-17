@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Story</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+
+    }
+
+    /* Jumbotron */
+    
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: #333;
+      color: white;
+      position: sticky; /* nempel di atas saat scroll */
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color:white /* warna netral minimalis */
+    }
+
+    .navbar .logo span {
+      font-size: 0.7em;   /* lebih kecil dari teks utama */
+      font-weight: 400;   /* tipis agar kontras */
+      opacity: 0.7;       /* sedikit transparan */
+      margin-left: 2px;   /* beri jarak kecil */
+    }
+    .navbar .gif-icon {
+      width: 40px;      /* kecil, minimalis */
+      height: auto;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    .gif-icon {
+      max-width: 30px;   /* ukuran maksimum */
+      height: auto;      /* biar proporsional */
+      
+    }
+
+    .gif1-icon{
+      height: 90%;      /* biar proporsional */
+      width: auto;
+      display: block;
+    }
+    .gif2-icon{
+      height: 150px;      /* biar proporsional */
+      width: auto;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .gif3-icon{
+        height: 150px;
+        width: 100%;
+        background-color: beige;
+    }
+    .btn-text{
+        font-family: 'cinzel', serif;
+    }
+    /* Dropdown container */
+    .dropdown {
+    width: 100%;
+
+    }
+
+    /* Tombol dropdown */
+    .dropbtn {
+    background-color: #7bdddd;
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    box-sizing: border-box;
+    z-index: 1001;
+
+    /* Atur tinggi tombol sesuai keinginan */
+    height: clamp(40px, 5vw, 43px); /* min 25px, ideal 5% layar, max 50px */                 /* tinggi tombol */
+    padding: 0px 5px;              /* jarak kiri-kanan */
+    display: flex;
+    align-items: center;             /* teks vertikal di tengah */
+    justify-content: space-between;  /* elemen pertama kiri, terakhir kanan */
+    font-size: 1.2rem;
+    border-radius: 5px;           /* opsional */
+    }
+
+    .arrow {
+    font-size: 0.8rem;
+    }
+    
+    /* Konten dropdown */
+    .dropdown-content {
+    display: none;
+    
+    width: 100%;
+    background-color: #f4f4f4;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+    box-sizing: border-box;
+    
+    max-height: 300px; /* tinggi maksimal dropdown */
+    overflow-y: auto; /* muncul scroll jika konten lebih tinggi */
+    }
+
+    /* Link di dropdown */
+    .dropdown-content a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: #333;
+    text-decoration: none;
+    font-size: 1rem;
+    }
+
+    .dropdown-content a:hover {
+    background-color: #ddd;
+    }
+
+    /* Sticky class saat dropdown terbuka */
+    
+  
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+    .navbar ul {
+        display: none;
+        flex-direction: column;
+        background-color: #333;
+        position: absolute;
+        top: 100%; /* langsung di bawah navbar */
+        right: 0;
+        width: 200px;
+        margin: 0;
+        padding: 0; /* kita atur padding tiap li */
+        border-radius: 5px; /* opsional, agar rapi */
+        overflow: hidden;   /* pastikan border-radius terlihat */
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2); /* opsional */
+    }
+    .menu-toggle {
+        display: flex;
+    }
+    .dropbtn {
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+    }
+    .dropdown-content a {
+        font-size: 0.9rem;
+        padding: 0.8rem 1rem;
+    }
+    }
+
+    /* Konten */
+    .content {
+        padding: 5px 0px;   /* ada jarak dalam */
+        min-height: 900px;
+        background: #f4f4f4;
+        max-width: 1000px;    /* batasi lebar maksimal */
+        margin: 0 auto;       /* otomatis tengah */
+        box-sizing: border-box;
+        font-size: clamp(1rem, 1.5vw, 1.25rem);
+    }
+
+    .content h2 {
+      font-size: clamp(1rem, 1.5vw, 1.2rem); /* lebih kecil dan proporsional */
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      border-bottom: 2px solid #ccc;
+    }
+    
+    .content p {
+      font-size: clamp(0.9rem, 1.2vw, 1rem);  /* lebih compact, nyaman dibaca */
+      line-height: 1.5;  /* jarak antar baris pas */
+      margin-bottom: 1rem;
+      text-align: justify;
+      margin: 0 2rem 1rem 2rem; /* atas 0, kanan 1.5rem, bawah 1rem, kiri 1.5rem */
+    }
+    .paragraf2 p {
+      font-size: clamp(0.9rem, 1.2vw, 1rem);  /* lebih compact, nyaman dibaca */
+      line-height: 1.5;  /* jarak antar baris pas */
+      margin-bottom: 1rem;
+      text-align: justify;
+      text-indent: 2em;
+      margin: 0 2rem 1rem 2rem; /* atas 0, kanan 1.5rem, bawah 1rem, kiri 1.5rem */
+    }
+
+
+    .nama_g p {
+        text-align: left;
+        margin-top: 1.4rem;
+        margin-bottom: 0.5rem;
+       
+    }
+
+    .penutup h2 {
+      font-size: clamp(1rem, 1.5vw, 1.2rem); /* lebih kecil dan proporsional */
+      margin: 1.5rem 2rem 0.5rem 2rem;
+      text-align: left;
+      border-bottom: 2px solid #ccc;
+
+    }
+    .penutup p {
+      font-size: clamp(0.9rem, 1.2vw, 1rem); /* lebih kecil dan proporsional */
+      margin: 0rem 2rem 2rem 2rem;
+      text-align: left;
+    }
+    .penutup2 p {
+      font-size: clamp(0.9rem, 1.2vw, 1rem);  /* lebih compact, nyaman dibaca */
+      line-height: 1.5;  /* jarak antar baris pas */
+      margin-bottom: 1rem;
+      text-align: justify;
+     
+      margin: 0 2rem 0.5rem 2rem; /* atas 0, kanan 1.5rem, bawah 1rem, kiri 1.5rem */
+    }
+
+    
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+
+    
+    footer {
+      background-color: #333; /* sama dengan navbar */
+      color: white;           /* teks putih */
+      text-align: center;     /* rata tengah */
+      padding: 0.2vh 5vw;     /* jarak dalam */
+      font-size: 0.9rem;      /* sedikit lebih kecil dari konten */
+    }
+
+    footer a {
+      color: #ffd700;         /* warna link kontras (emas/kuning) */
+      text-decoration: none;
+      margin: 0 0px;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #fff;            /* berubah jadi putih saat hover */
+    }
+   
+/* comment------------------------------------- */
+    .comment-box {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: #f4f4f4;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0px 10px rgba(0,0,0,0.1);
+    }
+
+    .comment-box h2 {
+      font-size: clamp(1rem, 1.5vw, 1.2rem); /* lebih kecil dan proporsional */
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      border-bottom: 2px solid #ccc;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background: rgb(106, 166, 201);
+        color: #fff;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    button:hover {
+        background: #5bc0c0;
+    }
+
+    #commentList {
+        margin-top: 20px;
+    }
+
+    .comment {
+        background: #f9f9f9;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    }
+
+    .comment .author {
+        font-weight: bold;
+    }
+
+    .comment .datetime {
+        font-size: 0.85em;
+        color: #555;
+    }
+
+    .comment.author-reply {
+        border-left: 4px solid #7bdddd;
+        background: #e6f7f7;
+    }
+
+    /* TBL */
+/* Wrapper untuk tabel agar responsive */
+    /* Container untuk membuat tabel responsive */
+.table-responsive {
+  overflow-x: auto;
+  margin: 0 2rem 1rem 2rem;  /* sama seperti .content p: kiri & kanan 2rem */
+}
+
+/* Style tabel */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: center; /* semua teks rata tengah */
+  min-width: 600px;   /* agar bisa scroll di layar kecil */
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+}
+
+th, td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+}
+
+th {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+tr.significant {
+  background-color: #d4edda; /* hijau muda untuk signifikan */
+}
+
+td.pval {
+  font-weight: bold;
+}
+th.left, td:first-child {
+      text-align: left;
+    }
+
+td.average {
+    font-weight: bold;
+    background-color: #d9edf7; /* warna biru muda untuk rata-rata */
+}
+
+/* Responsive font untuk layar kecil */
+
+
+  
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">WaveSpace<span>000</span></div>
+    <img src="src_dst_2/giphy.jpg" alt="animasi"class="gif-icon">
+    </div>
+  </nav>
+
+  <div class="content">
+    <div class="gif3-icon">
+        <img src="src_dst_2/D1.jpg" alt="animasi"class="gif2-icon">
+    </div>
+    <div class="dropdown" id="dropdownContainer">
+        <button class="dropbtn" onclick="toggleDropdown()">
+            <img src="src_dst_2/giphy1.gif" alt="animasi"class="gif1-icon">
+            <span class="btn-text">Data Story</span>
+            <span class="arrow">▼</span>
+        </button>
+        <div id="myDropdown" class="dropdown-content">
+          <a href="https://wavespace000.netlify.app/DST_1.html">&#8226; Data Mengungkap: Hubungan Jumlah Kehamilan dan Risiko Diabetes</a>
+          <a href="https://wavespace000.netlify.app/DST_2.html" target="_blank">&#8226; Data Mengungkap: Faktor – Faktor Utama Penyebab Stres Pada Pelajar</a>
+     
+          
+        </div>
+      </div>
+      <h2>Data Mengungkap: Faktor – Faktor Utama Penyebab Stres Pada Pelajar</h2>
+      <div class="paragraf2">
+        <p> Sekolah bukan hanya menjadi 
+            tempat untuk mengasah kemampuan akademik, 
+            tetapi juga ruang bagi pelajar untuk mengenali 
+            potensi dan membentuk jati diri. Namun, 
+            dalam kondisi tertentu, tekanan dari lingkungan 
+            dapat memicu stres yang berpotensi menurunkan 
+            efektivitas proses belajar. Dalam artikel ini, 
+            penulis menggunakan data hasil survei terhadap 
+            pelajar dari berbagai jenjang pendidikan untuk 
+            menganalisis faktor-faktor yang memengaruhi 
+            tingkat stres pelajar. Faktor-faktor tersebut 
+            meliputi tekanan dari teman sebaya dan keluarga 
+            (Peer pressure & Academic pressure (home)) , 
+            lingkungan belajar (Study environtment), 
+            strategi menghadapi masalah (Your strategy), 
+            kebiasaan buruk (Bad habits), 
+            serta tingkat persaingan akademik 
+            yang dirasakan (Academic competition).</p>
+      </div>
+            <p>
+                Data yang digunakan dalam penelitian ini dikumpulkan 
+                melalui kuesioner daring pada tanggal 24 Juli 2025, 
+                dengan jumlah responden sebanyak 140 pelajar. 
+                Data tersebut kemudian dianalisis menggunakan model regresi 
+                untuk mengidentifikasi faktor-faktor yang memengaruhi 
+                tingkat stres di kalangan pelajar. Hasil analisis disajikan sebagai berikut:
+            </p>
+            
+            <div class="nama_g"> <p><b>Tabel 1. </b> Hasil Analisis Regresi Faktor-Faktor yang Mempengaruhi Tingkat Stres Pelajar</p></div>
+            <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Variabel</th>
+                      <th class="left">Coef</th>
+                      <th>Std. Err</th>
+                      <th>t</th>
+                      <th>P&gt;|t|</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>const</td>
+                      <td>-0.2214</td>
+                      <td>0.431</td>
+                      <td>-0.514</td>
+                      <td>0.608</td>
+                    </tr>
+                    <tr>
+                      <td>Your Academic Stage</td>
+                      <td>0.0706</td>
+                      <td>0.11</td>
+                      <td>0.642</td>
+                      <td>0.522</td>
+                    </tr>
+                    <tr class="significant">
+                      <td>Peer pressure</td>
+                      <td>0.2786</td>
+                      <td>0.073</td>
+                      <td>3.833</td>
+                      <td class="pval">&lt; 0.001</td>
+                    </tr>
+                    <tr class="significant">
+                      <td>Academic pressure (home)</td>
+                      <td>0.1795</td>
+                      <td>0.058</td>
+                      <td>3.096</td>
+                      <td class="pval">0.002</td>
+                    </tr>
+                    <tr>
+                      <td>Bad habits</td>
+                      <td>0.1376</td>
+                      <td>0.124</td>
+                      <td>1.108</td>
+                      <td>0.27</td>
+                    </tr>
+                    <tr>
+                      <td>Your_strategy_cat_0</td>
+                      <td>-0.0796</td>
+                      <td>0.179</td>
+                      <td>-0.444</td>
+                      <td>0.658</td>
+                    </tr>
+                    <tr>
+                      <td>Your_strategy_cat_1</td>
+                      <td>0.2907</td>
+                      <td>0.237</td>
+                      <td>1.229</td>
+                      <td>0.221</td>
+                    </tr>
+                    <tr>
+                      <td>Study_Environment_OR_1_0</td>
+                      <td>-0.0113</td>
+                      <td>0.179</td>
+                      <td>-0.063</td>
+                      <td>0.95</td>
+                    </tr>
+                    <tr>
+                      <td>Study_Environment_OR_1_1</td>
+                      <td>-0.1998</td>
+                      <td>0.173</td>
+                      <td>-1.155</td>
+                      <td>0.25</td>
+                    </tr>
+                    <tr>
+                      <td>Study_Environment_OR_1_2</td>
+                      <td>-0.0104</td>
+                      <td>0.181</td>
+                      <td>-0.057</td>
+                      <td>0.954</td>
+                    </tr>
+                    <tr class="significant">
+                      <td>Academic_competition</td>
+                      <td>1.2351</td>
+                      <td>0.347</td>
+                      <td>3.559</td>
+                      <td class="pval">0.001</td>
+                    </tr>
+                    <tr class="significant">
+                      <td>Academic_competition^2</td>
+                      <td>-0.1308</td>
+                      <td>0.052</td>
+                      <td>-2.492</td>
+                      <td class="pval">0.014</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+        
+            <p>
+                Tabel di atas (Tabel 1) menunjukkan hasil analisis model 
+                regresi linear berganda terhadap seluruh variabel 
+                yang diduga berpengaruh terhadap stress index. 
+                Model ini memiliki nilai koefisien determinasi (R² = 0.47), 
+                yang berarti sekitar 47% variasi tingkat stres pelajar 
+                dapat dijelaskan oleh variabel-variabel independen dalam model. 
+                Berdasarkan hasil analisis, diperoleh bahwa variabel peer pressure, 
+                academic pressure (home), dan academic competition memiliki pengaruh 
+                yang signifikan terhadap stress index, sementara variabel lainnya 
+                tidak menunjukkan pengaruh yang signifikan.
+            </p>
+            <p>
+                Berdasarkan hasil analisis, tekanan dari teman 
+                sebaya (peer pressure) dan tekanan akademik 
+                di rumah (academic pressure at home) memiliki 
+                pengaruh positif yang signifikan terhadap stress 
+                index. Setiap peningkatan satu satuan pada tekanan 
+                dari teman sebaya diperkirakan akan meningkatkan 
+                indeks stres sebesar 0.2786, sedangkan peningkatan 
+                satu satuan tekanan akademik di rumah akan menaikkan 
+                tingkat stres sebesar 0.1795.
+            </p>
+            <p>
+                Sementara itu, tingkat kompetisi akademik 
+                menunjukkan pengaruh paling kuat terhadap stress index (β = 1.2351), 
+                namun bersifat nonlinier. Nilai koefisien kuadratnya (β = -0.1308) 
+                mengindikasikan bahwa pada tingkat kompetisi yang sangat tinggi, 
+                pengaruhnya terhadap stres mulai menurun. Temuan ini menunjukkan bahwa 
+                kompetisi pada tingkat moderat dapat memicu stres yang bersifat produktif, 
+                sedangkan kompetisi yang terlalu tinggi justru mendorong pelajar untuk menurunkan 
+                ekspektasi atau menyesuaikan diri, sehingga tingkat stres cenderung berkurang.
+                Berdasarkan hasil analisis model regresi yang 
+                melibatkan seluruh variabel, model tersebut 
+                kemudian disederhanakan untuk meningkatkan efisiensi 
+                dan interpretabilitas dengan hanya memasukkan variabel-variabel 
+                yang terbukti signifikan. Hasil dari model regresi 
+                yang telah disederhanakan tersebut disajikan sebagai berikut:
+            </p>
+            <div class="nama_g"> <p><b>Tabel 2. </b> Hasil Analisis Regresi Faktor-Faktor signifikan yang Mempengaruhi Tingkat Stres Pelajar</p></div>
+            <div class="table-responsive">
+                <table>
+                <thead>
+                    <tr>
+                      <th>Variabel</th>
+                      <th>Coef (β)</th>
+                      <th>Std. Err</th>
+                      <th>t</th>
+                      <th>P&gt;|t|</th>
+                     
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>const</td>
+                      <td>-0.1817</td>
+                      <td>0.544</td>
+                      <td>-0.334</td>
+                      <td>0.739</td>
+                   
+                    </tr>
+                    <tr class="significant">
+                      <td>Peer pressure</td>
+                      <td>0.2959</td>
+                      <td>0.068</td>
+                      <td>4.369</td>
+                      <td class="pval">&lt;0.001</td>
+                     
+                    </tr>
+                    <tr class="significant">
+                      <td>Academic pressure (home)</td>
+                      <td>0.1907</td>
+                      <td>0.057</td>
+                      <td>3.351</td>
+                      <td class="pval">0.001</td>
+                     
+                    </tr>
+                    <tr class="significant">
+                      <td>academic_competition</td>
+                      <td>1.1364</td>
+                      <td>0.345</td>
+                      <td>3.289</td>
+                      <td class="pval">0.001</td>
+                    
+                    </tr>
+                    <tr class="significant">
+                      <td>academic_competition^2</td>
+                      <td>-0.1188</td>
+                      <td>0.052</td>
+                      <td>-2.275</td>
+                      <td class="pval">0.024</td>
+                     
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Model yang ditampilkan pada Tabel 2 menghasilkan nilai koefisien determinasi (R² = 0.44), 
+                sedikit lebih rendah dibandingkan model dengan variabel lengkap. Meskipun demikian, 
+                penurunan nilai R² ini tidak dianggap merugikan karena model yang lebih sederhana 
+                cenderung lebih efisien dan mudah diinterpretasikan. Selanjutnya, model ini 
+                diuji menggunakan metode machine learning cross-validation untuk menilai sejauh mana 
+                kemampuan model dalam menyesuaikan diri terhadap data baru. Hasil pengujian tersebut disajikan sebagai berikut:
+              </p>
+
+
+              <div class="nama_g"> <p><b>Tabel 3. </b> Hasil Cross-Validation 5-Fold Model Regresi Linear Berganda dengan Variabel Signifikan</p></div>
+              <div class ="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fold</th>
+                    <th>R²</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>0.352</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>0.1791</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>0.268</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>0.5872</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>0.0314</td>
+                  </tr>
+                  <tr>
+                    <td class="average">Rata-rata</td>
+                    <td class="average">0.2839</td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
+            <p>
+                Hasil uji cross-validation menggunakan metode 5-fold 
+                menunjukkan nilai R² pada setiap lipatan berturut-turut 
+                sebesar 0.3529, 0.1791, 0.2685, 0.5872, dan 0.0314. Nilai rata-rata R² 
+                yang diperoleh sebesar 0.2839 mengindikasikan bahwa model memiliki 
+                kemampuan prediksi yang moderat dalam menjelaskan variasi data baru. 
+                Meskipun nilai ini lebih rendah dibandingkan hasil training model (R² = 0.44), 
+                kinerja model masih dapat diterima.
+            </p>
+
+            <p>
+                Hal ini dapat dimaklumi karena data yang digunakan berasal 
+                dari hasil survei, yang sangat bergantung pada persepsi 
+                dan kondisi subjektif responden. 
+                Tidak seperti data fisiologis yang bersifat objektif dan terukur secara 
+                pasti—misalnya tekanan darah atau suhu tubuh—data berbasis persepsi, 
+                seperti tingkat stres, cenderung menunjukkan variasi yang lebih tinggi antarindividu.
+                Oleh karena itu, fluktuasi nilai R² dalam hasil cross-validation tetap dianggap wajar 
+                dan mencerminkan kompleksitas faktor psikologis yang diukur melalui kuesioner.
+            </p>
+
+            <p>
+                Secara keseluruhan, Hasil analisis menunjukkan bahwa tingkat stres pelajar 
+                dipengaruhi secara signifikan oleh faktor-faktor sosial dan akademik, 
+                khususnya tekanan dari teman sebaya, tekanan akademik di rumah, serta tingkat 
+                kompetisi akademik. Model regresi yang digunakan memiliki 
+                tingkat keandalan prediktif rata-rata sebesar 28,39% terhadap 
+                data baru, menunjukkan kemampuan yang moderat dalam menjelaskan 
+                variasi stres pelajar secara umum. Temuan ini menegaskan bahwa 
+                stres pelajar dipengaruhi oleh interaksi kompleks antara lingkungan 
+                sosial dan tuntutan akademik, sehingga upaya mitigasi stres 
+                sebaiknya mempertimbangkan kedua faktor tersebut secara bersamaan.
+            </p>
+
+
+        <div class="penutup"><h2>Referensi</h2></div>
+        <div class="penutup2"><p> <i>Artikel ini disusun berdasarkan analisis penulis terhadap data dari Academic Stress Level Dataset (Imran, 2025), 
+            yang diperoleh melalui situs Kaggle: </i></p></div>
+        <div class="penutup"><p>(https://www.kaggle.com/datasets/ayeshaimran123/academic-stress-level-maintenance-dataset)</p></div>
+        
+        
+    </div>
+    <div class="comment-box">
+      <h2>Komentar</h2>
+      <input type="text" id="authorInput" placeholder="Nama...">
+      <textarea id="commentInput" placeholder="Tulis komentar..."></textarea>
+      <button onclick="addComment()">Kirim</button>
+      <div id="commentList"></div>
+    </div>
+  
+  
+  <footer>
+    <p>&copy; 2025 Taris</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    function toggleDropdown() {
+    const dropdown = document.getElementById("myDropdown");
+    const container = document.getElementById("dropdownContainer");
+    
+    if (dropdown.style.display === "block") {
+        dropdown.style.display = "none";
+        container.classList.remove("sticky"); // hapus sticky saat tertutup
+    } else {
+        dropdown.style.display = "block";
+        container.classList.add("sticky"); // aktifkan sticky saat terbuka
+    }
+    }
+
+    // Tutup dropdown jika klik di luar
+    window.onclick = function(event) {
+    const container = document.getElementById("dropdownContainer");
+    const dropdown = document.getElementById("myDropdown");
+
+    if (!event.target.matches('.dropbtn')) {
+        if (dropdown.style.display === "block") {
+        dropdown.style.display = "none";
+        container.classList.remove("sticky");
+        }
+    }
+    }
+  </script>
+<script>
+  function addComment() {
+      const author = document.getElementById("authorInput").value.trim();
+      const text = document.getElementById("commentInput").value.trim();
+  
+      if (!author || !text) {
+          alert("Isi nama dan komentar terlebih dahulu!");
+          return;
+      }
+  
+      //  URL Web App SHEET
+      const scriptURL = "https://script.google.com/macros/s/AKfycbyPmH55lO-Ucv5ZTKn5A_HTchFkXsbrSvZp047jwPKLb39RpF3rGrU6ovYZPxImHKc9/exec";
+  
+      fetch(scriptURL, {
+          method: "POST",
+          body: JSON.stringify({author, text}),
+          headers: {"Content-Type": "application/json"},
+      })
+      .then(res => res.text())
+      .then(() => {
+          alert("Komentar berhasil dikirim! Terima kasih 😊");
+          document.getElementById("authorInput").value = "";
+          document.getElementById("commentInput").value = "";
+      })
+      .catch(err => {
+          console.error("Error:", err);
+          alert("Terjadi kesalahan saat mengirim komentar.");
+      });
+  }
+  </script>
+  
+</body>
+</html>
