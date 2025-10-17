@@ -36,6 +36,28 @@
       color:white /* warna netral minimalis */
     }
 
+
+    .navbar .logo {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color:white /* warna netral minimalis */
+    }
+
+    /* Hilangkan efek default link di dalam logo */
+    .navbar .logo a {
+      text-decoration: none; /* hilangkan garis bawah */
+      color: inherit;        /* gunakan warna dari .logo (yaitu putih) */
+    }
+    
+    /* Pastikan hover, active, visited tetap sama */
+    .navbar .logo a:hover,
+    .navbar .logo a:active,
+    .navbar .logo a:visited {
+      color: inherit;
+      text-decoration: none;
+    }
+    
     .navbar .logo span {
       font-size: 0.7em;   /* lebih kecil dari teks utama */
       font-weight: 400;   /* tipis agar kontras */
@@ -814,3 +836,4 @@ td.average {
 </body>
 
 </html>
+
